@@ -66,10 +66,32 @@ AuthListener mAuthListener = new AuthListener() {
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
 * Registering the device
+```java
+Device device = new Device();
+device.setKey("mucab4cr71b1o6vt9fe01e3idkmdhk2oiq03pgrq0h8r2guaalsjq9jbglqa44not661qknhmv5bt049g");
+Digitreck.register(device);
+```
 
 * Getting device fingerprint
+```java
+String deviceFingerPrint = Digitreck.getDeviceFingerprint()
+```
 
-* Starting Location Uploads
+* Starting and Stoping Location Uploads
+```java
+Digitreck.LocationInterface.start(new GPSStateListener() {
+   @Override public void onGPSConnected() {
+      Toast.makeText(DemoApplication.this, "gps success", Toast.LENGTH_SHORT).show();
+   }
+
+   @Override public void onGPSConnectionFailed() {
+     Toast.makeText(DemoApplication.this, "gps failed", Toast.LENGTH_SHORT).show();
+   }
+});
+```
+```java
+Digitreck.LocationInterface.stop();
+```
 
 * Requesting Location Updates
 
