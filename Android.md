@@ -63,6 +63,14 @@ AuthListener mAuthListener = new AuthListener() {
 
 ###3. Next Steps
 
-Congratulations! You have successfully performed the basic Localytics integration and are ready to perform tasks like uploading location and tracking other devices.
+Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
-* 
+* Registering the device
+
+* Getting device fingerprint
+
+* Starting Location Uploads
+
+* Requesting Location Updates
+
+* Tracking Devices
