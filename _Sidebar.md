@@ -1,7 +1,6 @@
 * Home
-* Mobile
-  * Android
-  * iOS
+* Android
+* iOS
 * Server
   * PHP
   * Python
