@@ -4,6 +4,7 @@
 
 The fastest and easiest way to use **digiTreck** in your project is with Maven.
 
+* Add **digiTreck** maven repository to repositories
 ```gradle
 apply plugin: 'com.android.application'
  
@@ -15,6 +16,11 @@ repositories
     url 'http://artifactory.digitreck.com:8081/artifactory/public'
   }
 }
+```
+
+* Add **digitreck-sdk** dependency, current version for BETA is **_0.0.1_**
+```gradle
+compile 'com.digitreck.android:digitreck-sdk:0.0.1'
 ```
 
 
