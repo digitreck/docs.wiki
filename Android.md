@@ -61,3 +61,8 @@ AuthListener mAuthListener = new AuthListener() {
 }
 ```
 
+###3. Next Steps
+
+Congratulations! You have successfully performed the basic Localytics integration and are ready to perform tasks like uploading location and tracking other devices.
+
+* 
