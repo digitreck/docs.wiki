@@ -1,8 +1,8 @@
 ##  Getting Started
 
-###1. Install the SDK
+###1. Add gradle dependency
 
-The fastest and easiest way to use **digiTreck** in your project is with Maven.
+The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 
 * Add **digiTreck** maven repository to repositories
 ```gradle
@@ -32,5 +32,32 @@ If you don't have a custom Application class, create one and specify the name in
 ```xml
 <application
   android:name=".MyApplication">
+```
+
+Initialize the SDK in Application class
+
+* Adding AuthListener
+```java
+AuthListener mAuthListener = new AuthListener() {
+  @Override public void onAuthFailure() {
+    //add code to refresh the device auth key
+  }
+};
+```
+`onAuthFailure()` is called when sdk fails to authorise the device, you need to call the device_register {see Server page} call to generate new auth-token for the device
+
+* Initiate the SDK
+```java
+@Override public void onCreate() {
+  super.onCreate();
+  
+
+  SdkConfiguration sdkConfiguration =
+      new SdkConfiguration.Builder(this, mAuthListener)
+          .mode(SdkMode.PROD)
+          .handleBackgroundStates(true)
+          .build();
+  Digitreck.init(sdkConfiguration);
+}
 ```
 
