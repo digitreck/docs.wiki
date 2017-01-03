@@ -4,7 +4,7 @@
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 
-* Add **digiTreck** maven repository to repositories
+* **Add _digiTreck_ maven repository to repositories**
 ```gradle
 apply plugin: 'com.android.application'
  
@@ -18,7 +18,7 @@ repositories
 }
 ```
 
-* Add **digitreck-sdk** dependency, current version for BETA is **_0.0.1_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _0.0.1_**
 ```gradle
 compile 'com.digitreck.android:digitreck-sdk:0.0.1'
 ```
@@ -36,7 +36,7 @@ If you don't have a custom Application class, create one and specify the name in
 
 Initialize the SDK in Application class
 
-* Adding AuthListener
+* **Adding AuthListener**
 ```java
 AuthListener mAuthListener = new AuthListener() {
   @Override public void onAuthFailure() {
@@ -46,7 +46,7 @@ AuthListener mAuthListener = new AuthListener() {
 ```
 `onAuthFailure()` is called when sdk fails to authorise the device, you need to call the device_register {see Server page} call to generate new auth-token for the device
 
-* Initiate the SDK
+* **Initiate the SDK**
 ```java
 @Override public void onCreate() {
   super.onCreate();
@@ -65,19 +65,20 @@ AuthListener mAuthListener = new AuthListener() {
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
-* Registering the device
+* **Registering the device**
 ```java
 Device device = new Device();
 device.setKey("mucab4cr71b1o6vt9fe01e3idkmdhk2oiq03pgrq0h8r2guaalsjq9jbglqa44not661qknhmv5bt049g");
 Digitreck.register(device);
 ```
 
-* Getting device fingerprint
+* **Getting device fingerprint**
 ```java
 String deviceFingerPrint = Digitreck.getDeviceFingerprint()
 ```
 
-* Starting and Stoping Location Uploads
+
+* **Starting and Stoping Location Uploads**
 ```java
 Digitreck.LocationInterface.start(new GPSStateListener() {
    @Override public void onGPSConnected() {
@@ -93,6 +94,6 @@ Digitreck.LocationInterface.start(new GPSStateListener() {
 Digitreck.LocationInterface.stop();
 ```
 
-* Requesting Location Updates
+* **Requesting Location Updates**
 
-* Tracking Devices
+* **Tracking Devices**
