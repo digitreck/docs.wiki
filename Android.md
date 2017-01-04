@@ -1,4 +1,4 @@
-###1. Add gradle dependency
+##1. Add gradle dependency
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 
@@ -23,7 +23,7 @@ compile 'com.digitreck.android:digitreck-sdk:0.0.1'
 
 
 
-###2. Initialize the SDK
+##2. Initialize the SDK
 
 If you don't have a custom Application class, create one and specify the name in your AndroidManifest.xml as follows.
 
@@ -59,24 +59,26 @@ AuthListener mAuthListener = new AuthListener() {
 }
 ```
 
-###3. Next Steps
+
+
+##3. Next Steps
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
-* **Registering the device**
+###Registering the device
 ```java
 Device device = new Device();
 device.setKey("mucab4cr71b1o6vt9fe01e3idkmdhk2oiq03pgrq0h8r2guaalsjq9jbglqa44not661qknhmv5bt049g");
 Digitreck.register(device);
 ```
 
-* **Getting device fingerprint**
+###Getting device fingerprint
 ```java
 String deviceFingerPrint = Digitreck.getDeviceFingerprint()
 ```
 
 
-* **Starting and Stoping Location Uploads**
+###Starting and Stoping Location Uploads
 ```java
 //starting location uploads
 Digitreck.LocationInterface.start(new GPSStateListener() {
@@ -93,7 +95,7 @@ Digitreck.LocationInterface.start(new GPSStateListener() {
 Digitreck.LocationInterface.stop();
 ```
 
-* **Requesting Location Updates**
+###Requesting Location Updates
 ```java
 private LocationUpdateListener locationListener = new LocationUpdateListener() {
   @Override public void onLocationChanged(Location location) {
@@ -108,7 +110,7 @@ Digitreck.LocationInterface.requestUpdates(locationListener);
 Digitreck.LocationInterface.cancelUpdates(locationListener);
 ```
 
-* **Tracking Devices**
+###Tracking Devices
 ```java
 TrackingListener trackingListener = new TrackingListener() {
   @Override public void onTrackingEvent(HashMap<String, TrackingData> data) {
