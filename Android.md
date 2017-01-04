@@ -1,5 +1,3 @@
-##  Getting Started
-
 ###1. Add gradle dependency
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
