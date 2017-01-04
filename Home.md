@@ -7,6 +7,6 @@
 <br>
 > **WHY USER GUIDE MATTERS**
 
-> If **User Guide** sound dry to you,here’s why you should care: The way your data<br>
+> If **User Guide** sound dry to you, here’s why you should care: The way your data<br>
 > is collected and organized determines what you can accomplish with digiTreck.<br>
 > The better you understand concepts, the more value you'll get from it.
