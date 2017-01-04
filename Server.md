@@ -2,13 +2,13 @@ digiTreck provides several APIs for device management, locating device and track
 
 We are created several libraries in almost all popular programming languages to assists with server APIs.
 
-[**PHP**](https://github.com/digitreck/digitreck-php) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Python**](https://github.com/digitreck/digitreck-python) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Java**](https://github.com/digitreck/digitreck-java) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**ASP.NET**](https://github.com/digitreck/digitreck-asp) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Ruby On Rails**](https://github.com/digitreck/digitreck-ruby) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Node.js**](https://github.com/digitreck/digitreck-nodejs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**GO**](https://github.com/digitreck/digitreck-go)
+[**PHP**](https://github.com/digitreck/digitreck-php/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Python**](https://github.com/digitreck/digitreck-python/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Java**](https://github.com/digitreck/digitreck-java/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**ASP.NET**](https://github.com/digitreck/digitreck-asp/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Ruby On Rails**](https://github.com/digitreck/digitreck-ruby/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Node.js**](https://github.com/digitreck/digitreck-nodejs/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**GO**](https://github.com/digitreck/digitreck-go/wiki)
 
 <br>
 But for coding enthusiasts, we have also provided detailed APIs description. 
