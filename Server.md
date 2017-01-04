@@ -29,7 +29,7 @@ hash_string = sha512(serverKey|timestamp|json_string|privateKey|request_name)
 ##Device Management
 This section consists of device management apis like register, fetching details and list of devices.
 
-###Device Register
+### Device Register
 
 Api endpoint
 ```json
