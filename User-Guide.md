@@ -1,4 +1,4 @@
-Before we move on to APIs, we need to know the concept behind the working of digitreck.
+Before we move on to APIs, we need to know the concept behind the working of **digiTreck**.
 
 ###Project
   
@@ -17,6 +17,12 @@ In digiTreck, we have 2 type of Access keys :
 >   **Example**<br>
 >   If your application has Consumer and Driver type devices, then you need to create 2 Device keys for both. <br>
 >   Respective device keys will help you identify the type of devices.
- 
 
 Use an Access key when your application is running on a server and accessing one of the following kinds of data:
+
+###Device
+
+Device signifies any mobile entity, whose location needs to be tracked. Devices upload their location and track other devices, using the **digiTreck SDK**.
+
+> Currently, only Android SDK is available. <br>
+> But we are working hard to bring you iOS and Windows SDK as soon as possbile.
