@@ -80,20 +80,48 @@ String deviceFingerPrint = Digitreck.getDeviceFingerprint()
 
 * **Starting and Stoping Location Uploads**
 ```java
+//starting location uploads
 Digitreck.LocationInterface.start(new GPSStateListener() {
    @Override public void onGPSConnected() {
-      Toast.makeText(DemoApplication.this, "gps success", Toast.LENGTH_SHORT).show();
+      //triggered when GPS is connected successfully.
    }
 
    @Override public void onGPSConnectionFailed() {
-     Toast.makeText(DemoApplication.this, "gps failed", Toast.LENGTH_SHORT).show();
+     //trigger when GPS connection failed.
    }
 });
-```
-```java
+
+//stoping location uploads
 Digitreck.LocationInterface.stop();
 ```
 
 * **Requesting Location Updates**
+```java
+private LocationUpdateListener locationListener = new LocationUpdateListener() {
+  @Override public void onLocationChanged(Location location) {
+    //write your code here
+  }
+};
+
+//requesting for location updates
+Digitreck.LocationInterface.requestUpdates(locationListener);
+
+//cancelling location updates
+Digitreck.LocationInterface.cancelUpdates(locationListener);
+```
 
 * **Tracking Devices**
+```java
+TrackingListener trackingListener = new TrackingListener() {
+  @Override public void onTrackingEvent(HashMap<String, TrackingData> data) {
+    //write your code here
+  }
+};
+
+//start tracking
+String trackingId = "PJ4sFpRgcFGvJ13i8dVPQg==";
+Digitreck.TrackingInterface.start(trackingListener, trackingId);
+
+//stop tracking
+Digitreck.TrackingInterface.stop();
+```
