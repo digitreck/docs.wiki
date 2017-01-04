@@ -132,3 +132,19 @@ Response Structure
   ]
 }
 ```
+
+
+##Location Management
+This section consists of location management apis like device location, path and fetching nearby devices.
+
+###Device Location
+
+###Device Path
+
+###Nearby Devices
+
+##Tracking Management
+
+###Assign Devices
+
+###Release Devices
