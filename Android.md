@@ -35,7 +35,7 @@ If you don't have a custom Application class, create one and specify the name in
 You have to generate a device from digitreck dashboard, and add a **meta-data** in your AndroidManifest.xml
 
 ```xml
-<meta-data android:name="digitreck_key" android:value="_**_REPLACE_WITH_YOUR_DEVICE_KEY_**_"/>
+<meta-data android:name="digitreck_key" android:value="_REPLACE_WITH_YOUR_DEVICE_KEY_"/>
 ```
 
 Initialize the SDK in Application class
@@ -48,17 +48,14 @@ SetupListener mSetupListener = new SetupListener() {
   }
 };
 ```
-`onAuthFailure()` is called when sdk fails to authorise the device, you need to call the device_register {see Server page} call to generate new auth-token for the device
 
 * **Initiate the SDK**
 ```java
 @Override public void onCreate() {
   super.onCreate();
   
-
   SdkConfiguration sdkConfiguration =
-      new SdkConfiguration.Builder(this, mAuthListener)
-          .mode(SdkMode.PROD)
+      new SdkConfiguration.Builder(this, mSetupListener)
           .handleBackgroundStates(true)
           .build();
   Digitreck.init(sdkConfiguration);
