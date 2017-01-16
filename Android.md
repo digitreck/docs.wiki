@@ -90,10 +90,10 @@ private LocationUpdateListener locationListener = new LocationUpdateListener() {
 };
 
 //requesting for location updates
-Digitreck.LocationInterface.requestUpdates(locationListener);
+Digitreck.LocationInterface.request(locationListener);
 
-//cancelling location updates
-Digitreck.LocationInterface.cancelUpdates(locationListener);
+//cancel location updates
+Digitreck.LocationInterface.cancel(locationListener);
 ```
 
 ###Tracking Devices
@@ -104,10 +104,10 @@ TrackingListener trackingListener = new TrackingListener() {
   }
 };
 
-//start tracking
+//requesting for tracking
 String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
-Digitreck.TrackingInterface.start(trackingListener, trackingId);
+Digitreck.TrackingInterface.request(trackingListener, trackingId);
 
-//stop tracking
-Digitreck.TrackingInterface.stop();
+//cancel tracking
+Digitreck.TrackingInterface.cancel();
 ```
