@@ -96,18 +96,18 @@ Digitreck.LocationInterface.request(locationListener);
 Digitreck.LocationInterface.cancel(locationListener);
 ```
 
-###Tracking Devices
+###Tracking Other Devices
 ```java
-TrackingListener trackingListener = new TrackingListener() {
-  @Override public void onTrackingEvent(HashMap<String, TrackingData> data) {
+TrackListener trackListener = new TrackListener() {
+  @Override public void onTrackEvent(HashMap<String, TrackData> data) {
     //write your code here
   }
 };
 
 //requesting for tracking
 String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
-Digitreck.TrackingInterface.request(trackingListener, trackingId);
+Digitreck.TrackInterface.request(trackListener, trackingId);
 
 //cancel tracking
-Digitreck.TrackingInterface.cancel();
+Digitreck.TrackInterface.cancel();
 ```
