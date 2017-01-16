@@ -72,10 +72,6 @@ Congratulations! You have successfully performed the basic **digiTreck** integra
 ```java
 //starting location uploads
 Digitreck.LocationInterface.start(new GPSStateListener() {
-   @Override public void onGPSConnected() {
-      //triggered when GPS is connected successfully.
-   }
-
    @Override public void onGPSConnectionFailed() {
      //trigger when GPS connection failed.
    }
@@ -109,7 +105,7 @@ TrackingListener trackingListener = new TrackingListener() {
 };
 
 //start tracking
-String trackingId = "PJ4sFpRgcFGvJ13i8dVPQg==";
+String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
 Digitreck.TrackingInterface.start(trackingListener, trackingId);
 
 //stop tracking
