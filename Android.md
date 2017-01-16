@@ -32,13 +32,19 @@ If you don't have a custom Application class, create one and specify the name in
   android:name=".MyApplication">
 ```
 
+You have to generate a device from digitreck dashboard, and add a meta-data in your AndroidManifest.xml
+
+```xml
+<meta-data android:name="digitreck_key" android:value="EycWm1s2AKrV75C0AqH4QI"/>
+```
+
 Initialize the SDK in Application class
 
-* **Adding AuthListener**
+* **Adding SetupListener**
 ```java
-AuthListener mAuthListener = new AuthListener() {
-  @Override public void onAuthFailure() {
-    //add code to refresh the device auth key
+SetupListener mSetupListener = new SetupListener() {
+  @Override public void onSetupSuccess(Device device) {
+    //start using digitreck sdk after successful setup
   }
 };
 ```
@@ -64,19 +70,6 @@ AuthListener mAuthListener = new AuthListener() {
 ##3. Next Steps
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
-
-###Registering the device
-```java
-Device device = new Device();
-device.setKey("mucab4cr71b1o6vt9fe01e3idkmdhk2oiq03pgrq0h8r2guaalsjq9jbglqa44not661qknhmv5bt049g");
-Digitreck.register(device);
-```
-
-###Getting device fingerprint
-```java
-String deviceFingerPrint = Digitreck.getDeviceFingerprint()
-```
-
 
 ###Starting and Stoping Location Uploads
 ```java
