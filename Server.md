@@ -44,8 +44,6 @@ This section consists of location management apis like device location, path and
 
 ###Device Location
 
-###Device Path
-
 ###Nearby Devices
 
 ##Tracking Management
