@@ -45,7 +45,7 @@ Initialize the SDK in Application class
 * **Adding SetupListener**
 ```java
 SetupListener mSetupListener = new SetupListener() {
-  @Override public void onSetupSuccess(Device device) {
+  @Override public void onReady(Device device) {
     //start using digitreck sdk after successful setup
   }
 };
