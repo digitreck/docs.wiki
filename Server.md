@@ -19,13 +19,14 @@ digiTreck APIs use hashing for data verification. Every API call requires **hash
 **Basic API Request Headers**
 ```php
 Content-Type : application/json
-Server-Key : htxpdi29xxhgy8xnf05h==
+Server-Key : htxpdi29xxhgy8xnf05h
 ```
 
 **Basic API Request Body**
 ```json
 {
   "data": {
+    "id": "btxpmi29xyhpy8xnf05h"
   },
   "hash": "string",
   "request": "string",
