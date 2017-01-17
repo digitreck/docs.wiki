@@ -18,7 +18,7 @@ repositories
 
 * **Add _digitreck-sdk_ dependency, current version for BETA is _0.0.1_**
 ```gradle
-compile 'com.digitreck.android:digitreck-sdk:0.0.1'
+compile 'com.digitreck.sdk:android:0.0.1'
 ```
 
 
@@ -35,7 +35,9 @@ If you don't have a custom Application class, create one and specify the name in
 You have to generate a device from digitreck dashboard, and add a **meta-data** in your AndroidManifest.xml
 
 ```xml
-<meta-data android:name="digitreck_key" android:value="_REPLACE_WITH_YOUR_DEVICE_KEY_"/>
+<meta-data 
+  android:name="digitreck_key" 
+  android:value="_REPLACE_WITH_YOUR_DEVICE_KEY_"/>
 ```
 
 Initialize the SDK in Application class
