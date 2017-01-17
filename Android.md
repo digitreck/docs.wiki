@@ -18,7 +18,7 @@ repositories
 
 * **Add _digitreck-sdk_ dependency, current version for BETA is _0.0.1_**
 ```gradle
-compile 'com.digitreck.sdk:android:0.0.1'
+compile 'com.digitreck.android:base:0.0.1'
 ```
 
 
