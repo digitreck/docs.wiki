@@ -36,7 +36,7 @@ You have to generate a device from digitreck dashboard, and add a **meta-data** 
 
 ```xml
 <meta-data 
-  android:name="digitreck_key" 
+  android:name="com.digitreck.sdk.key" 
   android:value="_REPLACE_WITH_YOUR_DEVICE_KEY_"/>
 ```
 
