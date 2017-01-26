@@ -44,11 +44,11 @@ Initialize the SDK in Application class
 
 * **Adding SetupListener**
 ```java
-SetupListener mSetupListener = new SetupListener() {
-  @Override public void onReady(Device device) {
-    //start using digitreck sdk after successful setup
-  }
-};
+StateListener mStateListener = new StateListener() {
+    @Override public void onReady(final Device device) {
+      //start calling digitreck apis after onReady()
+    }
+  };
 ```
 
 * **Initiate the SDK**
@@ -57,7 +57,7 @@ SetupListener mSetupListener = new SetupListener() {
   super.onCreate();
   
   SdkConfiguration sdkConfiguration =
-      new SdkConfiguration.Builder(this, mSetupListener)
+      new SdkConfiguration.Builder(this, mStateListener)
           .handleBackgroundStates(true)
           .build();
   Digitreck.init(sdkConfiguration);
