@@ -6,12 +6,12 @@ The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 ```gradle
 apply plugin: 'com.android.application'
  
-repositories
-{
-  jcenter()
-  maven
-  {
-    url 'http://artifactory.digitreck.com:8081/artifactory/public'
+allprojects {
+  repositories {
+    jcenter()
+    maven {
+      url 'http://artifactory.digitreck.com:8081/artifactory/public'
+    }
   }
 }
 ```
