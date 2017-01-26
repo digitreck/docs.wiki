@@ -44,7 +44,7 @@ Initialize the SDK in Application class
 
 * **Adding SetupListener**
 ```java
-StateListener mStateListener = new StateListener() {
+  StateListener mStateListener = new StateListener() {
     @Override public void onReady(final Device device) {
       //start calling digitreck apis after onReady()
     }
