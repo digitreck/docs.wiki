@@ -77,7 +77,7 @@ This section consists of location management apis like device location, path and
       "startDate": "2017-02-20T19:34:01.326Z"
   },
   "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "device_location",
+  "request": "device_path",
   "timestamp": 1483535332
 }
 ```
@@ -105,5 +105,36 @@ This section consists of location management apis like device location, path and
 ##Tracking Management
 
 ###Assign Devices
+```xml
+/v1/assign
+```
+
+```json
+{
+  "data": {
+      "deviceIds": [
+          "U8xpdi29xxhgy8xnf05h",
+          "btxpmi29xyhpy8xnf05h"
+      ]
+  },
+  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "assign",
+  "timestamp": 1483535332
+}
+```
 
 ###Release Devices
+```xml
+/v1/release
+```
+
+```json
+{
+  "data": {
+      "trackingId": "string"
+  },
+  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "release",
+  "timestamp": 1483535332
+}
+```
