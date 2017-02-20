@@ -17,7 +17,7 @@ But for coding enthusiasts, we have also provided detailed APIs description.
 digiTreck APIs use hashing for data verification. Every API call requires **hash** field, which is SHA-512 hash string of the request data.
 
 **Base Url**
-```php
+```xml
 http://stage-interface.digitreck.com:8082/
 ```
 
