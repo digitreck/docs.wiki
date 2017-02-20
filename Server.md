@@ -49,11 +49,11 @@ This section consists of location management apis like device location, path and
 ```json
 {
   "data": {
-      "accessKey": "######################", <!--accesskey for requested device type, 22 characters long-->
-      "count": 0, //number for device
-      "lat": 0, //latitude
-      "lng": 0, //longitude
-      "range": 0 //radius of the area to search
+      "accessKey": "<String, accesskey for requested device type>",
+      "count": "<Integer, number for device>",
+      "lat": 0, "<Double, latitude>"
+      "lng": 0, "<Double, longitude>"
+      "range": 0 "<Integer, radius of the area to search>
   },
   "hash": "string", //request checksum hash
   "request": "nearby_device", //request name
