@@ -18,7 +18,7 @@ digiTreck APIs use hashing for data verification. Every API call requires **hash
 
 **Base Url**
 ```xml
-http://stage-interface.digitreck.com:8082/
+http://stage-interface.digitreck.com:8082
 ```
 
 **Basic API Request Headers**
@@ -49,6 +49,10 @@ hash_string = sha512(serverKey|timestamp|json_string|privateKey|request_name)
 This section consists of location management apis like device location, path and fetching nearby devices.
 
 ###Device Location
+```xml
+/v1/device/location
+```
+
 ```json
 {
   "data": {
@@ -61,6 +65,10 @@ This section consists of location management apis like device location, path and
 ```
 
 ###Device Path
+```xml
+/v1/device/path
+```
+
 ```json
 {
   "data": {
@@ -75,6 +83,10 @@ This section consists of location management apis like device location, path and
 ```
 
 ###Nearby Devices
+```xml
+/v1/device/nearby
+```
+
 ```json
 {
   "data": {
