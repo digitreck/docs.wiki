@@ -49,7 +49,7 @@ This section consists of location management apis like device location, path and
 ```json
 {
   "data": {
-      "accessKey": "######################", //accesskey for requested device type, 22 characters long
+      "accessKey": "######################", <!--accesskey for requested device type, 22 characters long-->
       "count": 0, //number for device
       "lat": 0, //latitude
       "lng": 0, //longitude
