@@ -2,13 +2,13 @@ digiTreck provides several APIs for device management, locating device and track
 
 We are created several libraries in almost all popular programming languages to assists with server APIs.
 
-[**PHP**](https://github.com/digitreck/nautilus-php/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Python**](https://github.com/digitreck/nautilus-python/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Java**](https://github.com/digitreck/nautilus-java/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**ASP.NET**](https://github.com/digitreck/nautilus-asp/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Ruby On Rails**](https://github.com/digitreck/nautilus-ruby/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Node.js**](https://github.com/digitreck/nautilus-nodejs/wiki) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**GO**](https://github.com/digitreck/nautilus-go/wiki)
+[**PHP**](https://github.com/digitreck/nautilus-php) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Python**](https://github.com/digitreck/nautilus-python) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Java**](https://github.com/digitreck/nautilus-java) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**ASP.NET**](https://github.com/digitreck/nautilus-asp) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Ruby On Rails**](https://github.com/digitreck/nautilus-ruby) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**Node.js**](https://github.com/digitreck/nautilus-nodejs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[**GO**](https://github.com/digitreck/nautilus-go)
 
 <br>
 But for coding enthusiasts, we have also provided detailed APIs description. 
