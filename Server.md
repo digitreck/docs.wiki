@@ -44,20 +44,44 @@ hash_string = sha512(serverKey|timestamp|json_string|privateKey|request_name)
 This section consists of location management apis like device location, path and fetching nearby devices.
 
 ###Device Location
+```json
+{
+  "data": {
+      "deviceId": "btxpmi29xyhpy8xnf05h"
+  },
+  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "device_location",
+  "timestamp": 1483535332
+}
+```
+
+###Device Path
+```json
+{
+  "data": {
+      "deviceId": "btxpmi29xyhpy8xnf05h",
+      "endDate": "2017-02-20T19:34:01.326Z",
+      "startDate": "2017-02-20T19:34:01.326Z"
+  },
+  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "device_location",
+  "timestamp": 1483535332
+}
+```
 
 ###Nearby Devices
 ```json
 {
   "data": {
-      "accessKey": "<String, accesskey for requested device type>",
-      "count": "<Integer, number for device>",
-      "lat": 0, "<Double, latitude>"
-      "lng": 0, "<Double, longitude>"
-      "range": 0 "<Integer, radius of the area to search>
+      "accessKey": "U8xpdi29xxhgy8xnf05h",
+      "count": 10,
+      "lat": 12.42523,
+      "lng": 77.34221,
+      "range": 100
   },
-  "hash": "string", //request checksum hash
-  "request": "nearby_device", //request name
-  "timestamp": 1483535332 //timestamp of the request
+  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "nearby_device",
+  "timestamp": 1483535332
 }
 ```
 
