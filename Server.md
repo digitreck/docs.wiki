@@ -19,7 +19,7 @@ digiTreck APIs use hashing for data verification. Every API call requires **hash
 **Basic API Request Headers**
 ```php
 Content-Type : application/json
-Server-Key : htxpdi29xxhgy8xnf05h
+X-ServerKey : htxpdi29xxhgy8xnf05h
 ```
 
 **Basic API Request Body**
@@ -46,6 +46,20 @@ This section consists of location management apis like device location, path and
 ###Device Location
 
 ###Nearby Devices
+```json
+{
+  "data": {
+      "accessKey": "######################", //accesskey for requested device type, 22 characters long
+      "count": 0, //number for device
+      "lat": 0, //latitude
+      "lng": 0, //longitude
+      "range": 0 //radius of the area to search
+  },
+  "hash": "string", //request checksum hash
+  "request": "nearby_device", //request name
+  "timestamp": 1483535332 //timestamp of the request
+}
+```
 
 ##Tracking Management
 
