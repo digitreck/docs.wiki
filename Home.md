@@ -5,7 +5,8 @@
 ### [Getting Started](https://github.com/digitreck/developer-resources/wiki/Getting-Started)
 
 <br>
-> **WHY USER GUIDE MATTERS**
+
+**WHY USER GUIDE MATTERS**
 
 > If **User Guide** sound dry to you, here’s why you should care: The way your data<br>
 > is collected and organized determines what you can accomplish with digiTreck.<br>
