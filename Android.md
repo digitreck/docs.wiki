@@ -1,4 +1,4 @@
-##1. Add gradle dependency
+## 1. Add gradle dependency
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 
@@ -16,14 +16,14 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _0.0.1_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _0.2.0_**
 ```gradle
-compile 'com.digitreck.android:base:0.0.1'
+compile 'com.digitreck.naulitus:android:<VERSION>'
 ```
 
 
 
-##2. Initialize the SDK
+## 2. Initialize the SDK
 
 If you don't have a custom Application class, create one and specify the name in your AndroidManifest.xml as follows.
 
@@ -45,8 +45,14 @@ Initialize the SDK in Application class
 * **Adding SetupListener**
 ```java
   StateListener mStateListener = new StateListener() {
-    @Override public void onReady(final Device device) {
-      //start calling digitreck apis after onReady()
+    @Override
+    public void onReady(Device device) {
+      //trigger when device is successfully registered.
+    }
+
+    @Override
+    public void onFailed(String error) {
+      //trigger when device setup fails. 
     }
   };
 ```
@@ -56,21 +62,25 @@ Initialize the SDK in Application class
 @Override public void onCreate() {
   super.onCreate();
   
-  SdkConfiguration sdkConfiguration =
-      new SdkConfiguration.Builder(this, mStateListener)
-          .handleBackgroundStates(true)
-          .build();
+  SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this, mStateListener)
+        .offline(false) /* true; run in offline mode with limited functionality */
+        .build();
   Digitreck.init(sdkConfiguration);
 }
 ```
 
+* **Terminate the SDK**
+```java
+Digitreck.terminate();
+```
 
 
-##3. Next Steps
+
+## 3. Next Steps
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
-###Starting and Stoping Location Uploads
+### Starting and Stoping Location Uploads
 ```java
 //starting location uploads
 Digitreck.LocationInterface.start(new GPSStateListener() {
@@ -83,7 +93,7 @@ Digitreck.LocationInterface.start(new GPSStateListener() {
 Digitreck.LocationInterface.stop();
 ```
 
-###Requesting Location Updates
+### Requesting Location Updates
 ```java
 private LocationUpdateListener locationListener = new LocationUpdateListener() {
   @Override public void onLocationChanged(Location location) {
@@ -98,7 +108,7 @@ Digitreck.LocationInterface.request(locationListener);
 Digitreck.LocationInterface.cancel(locationListener);
 ```
 
-###Tracking Other Devices
+### Tracking Other Devices
 ```java
 TrackListener trackListener = new TrackListener() {
   @Override public void onTrackEvent(HashMap<String, TrackData> data) {
@@ -112,4 +122,25 @@ Digitreck.TrackInterface.request(trackListener, trackingId);
 
 //cancel tracking
 Digitreck.TrackInterface.cancel();
+```
+
+### Places
+```java
+PlacesListener placesListener = new PlacesListener() {
+  @Override
+  public void onEnter(Place place) {
+    //when device reaches near some place.
+  }
+
+  @Override
+  public void onExit(Place place) {
+    //when device moves away from already reached place.
+  }
+};
+
+//requesting for place evetns
+Digitreck.PlacesApi.request(placesListener);
+
+//cancel place events
+Digitreck.PlacesApi.cancel();
 ```
