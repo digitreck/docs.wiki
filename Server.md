@@ -33,8 +33,8 @@ X-ServerKey : htxpdi29xxhgy8xnf05h
   "data": {
     "id": "btxpmi29xyhpy8xnf05h"
   },
-  "checksum": "string",
-  "request": "string",
+  "checksum": "checksum_for_request_validation",
+  "request": "request_name",
   "timestamp": 1483535332
 }
 ```
