@@ -81,15 +81,17 @@ Digitreck.terminate();
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
 ### Starting and Stoping Location Uploads
+
+* **Starting Location Uploads**
 ```java
-//starting location uploads
 Digitreck.LocationInterface.start(new GPSStateListener() {
    @Override public void onGPSConnectionFailed() {
      //trigger when GPS connection failed.
    }
 });
-
-//stoping location uploads
+```
+* **Stoping Location Uploads**
+```java
 Digitreck.LocationInterface.stop();
 ```
 
@@ -97,14 +99,18 @@ Digitreck.LocationInterface.stop();
 ```java
 private LocationUpdateListener locationListener = new LocationUpdateListener() {
   @Override public void onLocationChanged(Location location) {
-    //write your code here
+    //triggered when location change is detected
   }
 };
+```
 
-//requesting for location updates
+* **Requesting Location Updates**
+```java
 Digitreck.LocationInterface.request(locationListener);
+```
 
-//cancel location updates
+* **Cancel Location Updates**
+```java
 Digitreck.LocationInterface.cancel(locationListener);
 ```
 
@@ -112,15 +118,18 @@ Digitreck.LocationInterface.cancel(locationListener);
 ```java
 TrackListener trackListener = new TrackListener() {
   @Override public void onTrackEvent(HashMap<String, TrackData> data) {
-    //write your code here
+    //triggered when new location data is received
   }
 };
-
-//requesting for tracking
+```
+* **Requesting for tracking**
+```java
 String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
 Digitreck.TrackInterface.request(trackListener, trackingId);
+```
 
-//cancel tracking
+* **Cancel tracking**
+```java
 Digitreck.TrackInterface.cancel();
 ```
 
@@ -137,10 +146,14 @@ PlacesListener placesListener = new PlacesListener() {
     //when device moves away from already reached place.
   }
 };
+```
 
-//requesting for place evetns
+* **Requesting for Place Events**
+```java
 Digitreck.PlacesApi.request(placesListener);
+```
 
-//cancel place events
+* **Cancel Place Events**
+```java
 Digitreck.PlacesApi.cancel();
 ```
