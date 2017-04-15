@@ -18,7 +18,7 @@ digiTreck APIs use hashing for data verification. Every API call requires **hash
 
 **Base Url**
 ```xml
-http://stage-interface.digitreck.com:8082
+http://api.digitreck.com
 ```
 
 **Basic API Request Headers**
@@ -45,15 +45,17 @@ json_string = jsonString(data)
 checksum = sha512(serverKey|timestamp|json_string|privateKey|request_name)
 ```
 
-##Location Management
+## Location Management
+
 This section consists of location management apis like device location, path and fetching nearby devices.
 
-###Device Location
-```xml
-/v1/device/location
-```
+### Device Location
+```http
+POST /v1/device/location HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
 
-```json
 {
   "data": {
       "id": "btxpmi29xyhpy8xnf05h"
@@ -64,17 +66,18 @@ This section consists of location management apis like device location, path and
 }
 ```
 
-###Device Path
-```xml
-/v1/device/path
-```
+### Device Path
+```http
+POST /v1/device/path HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
 
-```json
 {
   "data": {
-      "deviceId": "btxpmi29xyhpy8xnf05h",
-      "endDate": "2017-02-20T19:34:01.326Z",
-      "startDate": "2017-02-20T19:34:01.326Z"
+      "id": "btxpmi29xyhpy8xnf05h",
+      "endDate": 1483535332000,
+      "startDate": 1483535352000
   },
   "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "device_path",
@@ -82,12 +85,14 @@ This section consists of location management apis like device location, path and
 }
 ```
 
-###Nearby Devices
-```xml
-/v1/device/nearby
-```
 
-```json
+### Nearby Devices
+```http
+POST /v1/device/path HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
+
 {
   "data": {
       "accessKey": "U8xpdi29xxhgy8xnf05h",
@@ -97,10 +102,11 @@ This section consists of location management apis like device location, path and
       "range": 100
   },
   "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "nearby_device",
+  "request": "device_path",
   "timestamp": 1483535332
 }
 ```
+
 
 ##Tracking Management
 
