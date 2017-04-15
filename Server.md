@@ -33,7 +33,7 @@ X-ServerKey : htxpdi29xxhgy8xnf05h
   "data": {
     "id": "btxpmi29xyhpy8xnf05h"
   },
-  "hash": "string",
+  "checksum": "string",
   "request": "string",
   "timestamp": 1483535332
 }
@@ -42,7 +42,7 @@ X-ServerKey : htxpdi29xxhgy8xnf05h
 **Generating SHA-512 Hash**
 ```php
 json_string = jsonString(data)
-hash_string = sha512(serverKey|timestamp|json_string|privateKey|request_name)
+checksum = sha512(serverKey|timestamp|json_string|privateKey|request_name)
 ```
 
 ##Location Management
@@ -56,9 +56,9 @@ This section consists of location management apis like device location, path and
 ```json
 {
   "data": {
-      "deviceId": "btxpmi29xyhpy8xnf05h"
+      "id": "btxpmi29xyhpy8xnf05h"
   },
-  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "device_location",
   "timestamp": 1483535332
 }
@@ -76,7 +76,7 @@ This section consists of location management apis like device location, path and
       "endDate": "2017-02-20T19:34:01.326Z",
       "startDate": "2017-02-20T19:34:01.326Z"
   },
-  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "device_path",
   "timestamp": 1483535332
 }
@@ -96,7 +96,7 @@ This section consists of location management apis like device location, path and
       "lng": 77.34221,
       "range": 100
   },
-  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "nearby_device",
   "timestamp": 1483535332
 }
@@ -117,7 +117,7 @@ This section consists of location management apis like device location, path and
           "btxpmi29xyhpy8xnf05h"
       ]
   },
-  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "assign",
   "timestamp": 1483535332
 }
@@ -133,7 +133,7 @@ This section consists of location management apis like device location, path and
   "data": {
       "trackingId": "string"
   },
-  "hash": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
   "request": "release",
   "timestamp": 1483535332
 }
