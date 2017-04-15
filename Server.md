@@ -88,7 +88,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
 
 ### Nearby Devices
 ```http
-POST /v1/device/path HTTP/1.1
+POST /v1/device/nearby HTTP/1.1
 Host: api.digitreck.com
 Content-Type: application/json
 X-ServerKey: htxpdi29xxhgy8xnf05h
@@ -108,14 +108,17 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
 ```
 
 
-##Tracking Management
+## Session Management
 
-###Assign Devices
-```xml
-/v1/assign
-```
+This section consists of session management apis like creating new session for location sharing and freeing up the device by releasing the session.
 
-```json
+### Session Create
+```http
+POST /v1/session/create HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
+
 {
   "data": {
       "deviceIds": [
@@ -124,23 +127,24 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
       ]
   },
   "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "assign",
+  "request": "session_create",
   "timestamp": 1483535332
 }
 ```
 
-###Release Devices
-```xml
-/v1/release
-```
+### Session Release
+```http
+POST /v1/session/release HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
 
-```json
 {
   "data": {
-      "trackingId": "string"
+      "trackingId": "U8xpdi29xxhgy8xnf05h"
   },
   "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "release",
+  "request": "session_release",
   "timestamp": 1483535332
 }
 ```
