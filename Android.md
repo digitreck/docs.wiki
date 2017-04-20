@@ -32,12 +32,12 @@ If you don't have a custom Application class, create one and specify the name in
   android:name=".MyApplication">
 ```
 
-You have to generate a device from digitreck dashboard, and add a **meta-data** in your AndroidManifest.xml
+You have to generate an [**Access Key**](https://github.com/digitreck/docs/wiki/User-Guide#access-keys) from **digitreck** dashboard, and add a **meta-data** in your AndroidManifest.xml
 
 ```xml
 <meta-data 
   android:name="com.digitreck.sdk.key" 
-  android:value="_REPLACE_WITH_YOUR_DEVICE_KEY_"/>
+  android:value="_REPLACE_WITH_YOUR_ACCESS_KEY_"/>
 ```
 
 Initialize the SDK in Application class
