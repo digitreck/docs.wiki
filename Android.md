@@ -2,7 +2,7 @@
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 
-* **Add _digiTreck_ maven repository to repositories**
+* **Add _digiTreck_ maven repository to repositories in project's build.gradle**
 ```gradle
 apply plugin: 'com.android.application'
  
@@ -18,7 +18,7 @@ allprojects {
 
 * **Add _digitreck-sdk_ dependency, current version for BETA is _0.2.1_**
 ```gradle
-compile 'com.digitreck.naulitus:android:0.2.1'
+compile 'com.digitreck.android:digitreck-base:0.2.1'
 ```
 
 
