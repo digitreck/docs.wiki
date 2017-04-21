@@ -10,15 +10,15 @@ allprojects {
   repositories {
     jcenter()
     maven {
-      url 'http://artifactory.digitreck.com:8081/artifactory/public'
+      url 'http://maven.digitreck.com/public'
     }
   }
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _0.2.0_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _0.2.1_**
 ```gradle
-compile 'com.digitreck.naulitus:android:<VERSION>'
+compile 'com.digitreck.naulitus:android:0.2.1'
 ```
 
 
