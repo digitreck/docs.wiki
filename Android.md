@@ -5,7 +5,7 @@ The fastest and easiest way to use **digiTreck** in your project is with Gradle.
 * **Add _digiTreck_ maven repository to repositories in project's build.gradle**
 ```gradle
 apply plugin: 'com.android.application'
- 
+
 allprojects {
   repositories {
     jcenter()
@@ -16,11 +16,10 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _0.2.1_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _0.3.3_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:0.2.1'
+compile 'com.digitreck.android:digitreck-base:0.3.3'
 ```
-
 
 
 ## 2. Initialize the SDK
@@ -47,12 +46,22 @@ Initialize the SDK in Application class
   StateListener mStateListener = new StateListener() {
     @Override
     public void onReady(Device device) {
-      //trigger when device is successfully registered.
+      // triggered on successful setup
     }
 
     @Override
-    public void onFailed(String error) {
-      //trigger when device setup fails. 
+    public void onSetupFailed(String error) {
+      // triggered on setup failed
+    }
+
+    @Override
+    public void onGPSConnectionFailed() {
+      // triggered when failed to connect to location service
+    }
+
+    @Override
+    public void onPermissionDenied() {
+      // triggered when denied permission for location service
     }
   };
 ```
@@ -80,21 +89,6 @@ Digitreck.terminate();
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
-### Starting and Stoping Location Uploads
-
-* **Starting Location Uploads**
-```java
-Digitreck.LocationInterface.start(new GPSStateListener() {
-   @Override public void onGPSConnectionFailed() {
-     //trigger when GPS connection failed.
-   }
-});
-```
-* **Stoping Location Uploads**
-```java
-Digitreck.LocationInterface.stop();
-```
-
 ### Requesting Location Updates
 ```java
 private LocationUpdateListener locationListener = new LocationUpdateListener() {
@@ -106,18 +100,18 @@ private LocationUpdateListener locationListener = new LocationUpdateListener() {
 
 * **Requesting Location Updates**
 ```java
-Digitreck.LocationInterface.request(locationListener);
+Digitreck.LocationApi.request(locationListener);
 ```
 
 * **Cancel Location Updates**
 ```java
-Digitreck.LocationInterface.cancel(locationListener);
+Digitreck.LocationApi.cancel(locationListener);
 ```
 
 ### Tracking Other Devices
 ```java
 TrackListener trackListener = new TrackListener() {
-  @Override public void onTrackEvent(HashMap<String, TrackData> data) {
+  @Override public void onTrack(HashMap<String, TrackData> data) {
     //triggered when new location data is received
   }
 };
@@ -125,12 +119,12 @@ TrackListener trackListener = new TrackListener() {
 * **Requesting for tracking**
 ```java
 String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
-Digitreck.TrackInterface.request(trackListener, trackingId);
+Digitreck.SessionApi.request(trackListener, trackingId);
 ```
 
 * **Cancel tracking**
 ```java
-Digitreck.TrackInterface.cancel();
+Digitreck.SessionApi.cancel();
 ```
 
 ### Places
