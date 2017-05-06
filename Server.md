@@ -148,3 +148,46 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
   "timestamp": 1483535332
 }
 ```
+
+## Places Management
+
+This section consists of places management apis like adding and deactivating places.
+
+
+### Adding a Place
+```http
+POST /v1/place/add HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
+
+{
+  "data":{
+      "accessKey":"U8xpdi29xxhgy8xnf05h",
+      "label":"unique_place_label",
+      "lat":12.9145009,
+      "lng":77.50123009,
+      "range":100
+  },
+  "checksum":"1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request":"place_add",
+  "timestamp":1483535332
+}
+```
+
+### Deactivating Place
+```http
+POST /v1/place/deactivate HTTP/1.1
+Host: api.digitreck.com
+Content-Type: application/json
+X-ServerKey: htxpdi29xxhgy8xnf05h
+
+{
+  "data": {
+      "id": "U8xpdi29xxhgy8xnf05h"
+  },
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
+  "request": "place_deactivate",
+  "timestamp": 1483535332
+}
+```
