@@ -100,12 +100,12 @@ private LocationUpdateListener locationListener = new LocationUpdateListener() {
 
 * **Requesting Location Updates**
 ```java
-Digitreck.LocationApi.request(locationListener);
+Digitreck.LocationApi.subscribe(locationListener);
 ```
 
 * **Cancel Location Updates**
 ```java
-Digitreck.LocationApi.cancel(locationListener);
+Digitreck.LocationApi.unsubscribe(locationListener);
 ```
 
 ### Tracking Other Devices
@@ -119,12 +119,12 @@ TrackListener trackListener = new TrackListener() {
 * **Requesting for tracking**
 ```java
 String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
-Digitreck.SessionApi.request(trackListener, trackingId);
+Digitreck.SessionApi.subscribe(trackListener, trackingId);
 ```
 
 * **Cancel tracking**
 ```java
-Digitreck.SessionApi.cancel();
+Digitreck.SessionApi.unsubscribe();
 ```
 
 ### Places
@@ -144,10 +144,10 @@ PlacesListener placesListener = new PlacesListener() {
 
 * **Requesting for Place Events**
 ```java
-Digitreck.PlacesApi.request(placesListener);
+Digitreck.PlacesApi.subscribe(placesListener);
 ```
 
 * **Cancel Place Events**
 ```java
-Digitreck.PlacesApi.cancel();
+Digitreck.PlacesApi.unsubscribe();
 ```
