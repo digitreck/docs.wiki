@@ -16,9 +16,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _0.3.3_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _1.0.0_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:0.3.3'
+compile 'com.digitreck.android:digitreck-base:1.0.0'
 ```
 
 
