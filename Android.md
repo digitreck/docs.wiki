@@ -16,9 +16,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _1.0.1_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _1.1.1_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:1.0.1'
+compile 'com.digitreck.android:digitreck-base:1.1.1'
 ```
 
 
@@ -150,4 +150,14 @@ Digitreck.PlacesApi.subscribe(placesListener);
 * **Cancel Place Events**
 ```java
 Digitreck.PlacesApi.unsubscribe();
+```
+
+* **Adding app local place**
+```java
+LocalPlace local = new LocalPlace(LABEL, LATITUDE, LONGITUDE, RADIUS);
+Place place = Digitreck.PlacesApi.add(local)
+```
+* **Remove app local place**
+```java
+Digitreck.PlacesApi.remove(PLACE_ID);
 ```
