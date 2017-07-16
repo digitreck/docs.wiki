@@ -1,5 +1,3 @@
-## digitreck Android SDK
-
 digitreck Android SDK intends to simplify the usage of digitreck features like location repository, real-time tracking and places with a nice fluid API.
 
 **Minimum Android SDK versions:** 16
