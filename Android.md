@@ -6,7 +6,7 @@ digitreck Android SDK intends to simplify the usage of digitreck features like l
 
 ## 1. Add gradle dependency
 
-The fastest and easiest way to use **digiTreck** in your project is with Gradle.
+The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
 * **Add _digiTreck_ maven repository to repositories in project's build.gradle**
 ```gradle
