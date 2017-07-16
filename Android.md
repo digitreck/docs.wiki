@@ -1,3 +1,11 @@
+## digitreck Android SDK
+
+digitreck Android SDK intends to simplify the usage of digitreck features like location repository, real-time tracking and places with a nice fluid API.
+
+**Minimum Android SDK versions:** 16
+
+**Google Play Services compatible version:** 11.0.2
+
 ## 1. Add gradle dependency
 
 The fastest and easiest way to use **digiTreck** in your project is with Gradle.
@@ -103,6 +111,17 @@ Digitreck.LocationApi.start(new GPSStateListener() {
 Digitreck.LocationApi.stop();
 ```
 
+* **Other utilities**
+
+Notify library when permission is granted
+```java
+Digitreck.LocationApi.onPermissionGranted();
+```
+
+Notify library when GPS is enabled
+```java
+Digitreck.LocationApi.onGPSEnabled();
+```
 
 ### Requesting Location Updates
 ```java
