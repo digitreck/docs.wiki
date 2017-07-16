@@ -8,7 +8,7 @@ digitreck Android SDK intends to simplify the usage of digitreck features like l
 
 The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
-* **Add _digiTreck_ maven repository to repositories in project's build.gradle**
+* **Add _digitreck_ maven repository to repositories in project's build.gradle**
 ```gradle
 apply plugin: 'com.android.application'
 
@@ -22,7 +22,7 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _2.0.1_**
+* **Add _digitreck-base_ dependency, current version for BETA is _2.0.1_**
 ```gradle
 compile 'com.digitreck.android:digitreck-base:2.0.1'
 ```
