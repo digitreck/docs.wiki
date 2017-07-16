@@ -74,7 +74,7 @@ Digitreck.terminate();
 
 ## 3. Next Steps
 
-Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
+Congratulations! You have successfully performed the basic **digitreck** integration and are ready to perform tasks like uploading location and tracking other devices.
 
 ### Managing location service
 
@@ -123,7 +123,7 @@ Digitreck.LocationApi.subscribe(locationListener);
 Digitreck.LocationApi.unsubscribe(locationListener);
 ```
 
-### Tracking Other Devices
+### Real-time tracking
 ```java
 TrackListener trackListener = new TrackListener() {
   @Override public void onTrack(HashMap<String, TrackData> data) {
