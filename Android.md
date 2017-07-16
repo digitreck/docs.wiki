@@ -16,9 +16,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-sdk_ dependency, current version for BETA is _1.1.1_**
+* **Add _digitreck-sdk_ dependency, current version for BETA is _2.0.1_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:1.1.1'
+compile 'com.digitreck.android:digitreck-base:2.0.1'
 ```
 
 
@@ -39,39 +39,26 @@ You have to generate an [**Access Key**](https://github.com/digitreck/docs/wiki/
   android:value="_REPLACE_WITH_YOUR_ACCESS_KEY_"/>
 ```
 
-Initialize the SDK in Application class
-
-* **Adding SetupListener**
-```java
-  StateListener mStateListener = new StateListener() {
-    @Override
-    public void onReady(Device device) {
-      // triggered on successful setup
-    }
-
-    @Override
-    public void onSetupFailed(String error) {
-      // triggered on setup failed
-    }
-
-    @Override
-    public void onGPSConnectionFailed() {
-      // triggered when failed to connect to location service
-    }
-
-    @Override
-    public void onPermissionDenied() {
-      // triggered when denied permission for location service
-    }
-  };
-```
+Integrate the SDK in Application class
 
 * **Initiate the SDK**
 ```java
+OnSetupListener mSetupListener = new OnSetupListener() {
+  @Override
+  public void onReady(Device device) {
+    // triggered on successful setup
+  }
+
+  @Override
+  public void onFailed(String error) {
+    // triggered on setup failed
+  }
+};
+
 @Override public void onCreate() {
   super.onCreate();
-  
-  SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this, mStateListener)
+
+  SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this, mSetupListener)
         .offline(false) /* true; run in offline mode with limited functionality */
         .build();
   Digitreck.init(sdkConfiguration);
@@ -88,6 +75,34 @@ Digitreck.terminate();
 ## 3. Next Steps
 
 Congratulations! You have successfully performed the basic **digiTreck** integration and are ready to perform tasks like uploading location and tracking other devices.
+
+### Managing location service
+
+* **Starting Location updates**
+```java
+Digitreck.LocationApi.start(new GPSStateListener() {
+  @Override
+  public void onPermissionRequired(String[] permissions) {
+    // triggered when application requires location permission
+  }
+
+  @Override
+  public void onGPSConnectionRequired() {
+    // triggered when application requests to enable GPS
+  }
+
+  @Override
+  public void onStarted() {
+    // triggered when location service has started successfully
+  }
+});
+```
+
+* **Stoping Location updates**
+```java
+Digitreck.LocationApi.stop();
+```
+
 
 ### Requesting Location Updates
 ```java
