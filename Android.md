@@ -22,9 +22,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-base_ dependency, current version for BETA is _2.0.1_**
+* **Add _digitreck-base_ dependency, current version for BETA is _2.1.3_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:2.0.1'
+compile 'com.digitreck.android:digitreck-base:2.1.3'
 ```
 
 
@@ -124,7 +124,8 @@ Digitreck.LocationApi.onGPSEnabled();
 ### Requesting Location Updates
 ```java
 private LocationUpdateListener locationListener = new LocationUpdateListener() {
-  @Override public void onLocationChanged(Location location) {
+  @Override
+  public void onLocationChanged(Location location) {
     //triggered when location change is detected
   }
 };
@@ -143,7 +144,8 @@ Digitreck.LocationApi.unsubscribe(locationListener);
 ### Real-time tracking
 ```java
 TrackListener trackListener = new TrackListener() {
-  @Override public void onTrack(HashMap<String, TrackData> data) {
+  @Override
+  public void onTrack(HashMap<String, TrackData> data) {
     //triggered when new location data is received
   }
 };
