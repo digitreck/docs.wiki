@@ -22,9 +22,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-base_ dependency, current version for BETA is _2.1.3_**
+* **Add _digitreck-base_ dependency, current version for BETA is _2.2.0_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:2.1.3'
+compile 'com.digitreck.android:digitreck-base:2.2.0'
 ```
 
 
