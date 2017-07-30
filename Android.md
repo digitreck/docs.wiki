@@ -22,9 +22,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-base_ dependency, current version for BETA is _2.2.0_**
+* **Add _digitreck-base_ dependency, current version for BETA is _2.2.1_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:2.2.0'
+compile 'com.digitreck.android:digitreck-base:2.2.1'
 ```
 
 
@@ -42,7 +42,7 @@ You have to generate an [**Access Key**](https://github.com/digitreck/docs/wiki/
 ```xml
 <meta-data 
   android:name="com.digitreck.sdk.key" 
-  android:value="_REPLACE_WITH_YOUR_ACCESS_KEY_"/>
+  android:value=REPLACE_WITH_YOUR_ACCESS_KEY/>
 ```
 
 Integrate the SDK in Application class
@@ -64,7 +64,8 @@ OnSetupListener mSetupListener = new OnSetupListener() {
 @Override public void onCreate() {
   super.onCreate();
 
-  SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this, mSetupListener)
+  SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
+        .callback(mSetupListener)
         .offline(false) /* true; run in offline mode with limited functionality */
         .build();
   Digitreck.init(sdkConfiguration);
@@ -152,13 +153,12 @@ TrackListener trackListener = new TrackListener() {
 ```
 * **Requesting for tracking**
 ```java
-String trackingId = "_REPLACE_WITH_VALID_TRACKING_ID_";
-Digitreck.SessionApi.subscribe(trackListener, trackingId);
+Digitreck.TrackApi.subscribe(trackListener, TRACKING_ID);
 ```
 
 * **Cancel tracking**
 ```java
-Digitreck.SessionApi.unsubscribe();
+Digitreck.TrackApi.unsubscribe(trackListener);
 ```
 
 ### Places
@@ -188,8 +188,12 @@ Digitreck.PlacesApi.unsubscribe();
 
 * **Adding app local place**
 ```java
-LocalPlace local = new LocalPlace(LABEL, LATITUDE, LONGITUDE, RADIUS);
-Place place = Digitreck.PlacesApi.add(local)
+Place place = new Place.Builder(PLACE_LABEL)
+              .lat(LATITUDE)
+              .lng(LONGITUDE)
+              .range(RADIUS)
+              .build();
+Digitreck.PlacesApi.add(place);
 ```
 * **Remove app local place**
 ```java
