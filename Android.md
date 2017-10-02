@@ -22,9 +22,9 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-base_ dependency, current version for BETA is _2.2.1_**
+* **Add _digitreck-base_ dependency, current version for BETA is _3.0.1_**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:2.2.1'
+compile 'com.digitreck.android:digitreck-base:3.0.1'
 ```
 
 
@@ -51,7 +51,7 @@ Integrate the SDK in Application class
 ```java
 OnSetupListener mSetupListener = new OnSetupListener() {
   @Override
-  public void onReady(Device device) {
+  public void onReady(String device) {
     // triggered on successful setup
   }
 
@@ -66,7 +66,8 @@ OnSetupListener mSetupListener = new OnSetupListener() {
 
   SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
         .callback(mSetupListener)
-        .offline(false) /* true; run in offline mode with limited functionality */
+        .mode(SdkMode.SANDBOX)
+        .location(LocationMode.FUSED)
         .build();
   Digitreck.init(sdkConfiguration);
 }
@@ -146,7 +147,7 @@ Digitreck.LocationApi.unsubscribe(locationListener);
 ```java
 TrackListener trackListener = new TrackListener() {
   @Override
-  public void onTrack(HashMap<String, TrackData> data) {
+  public void onTrack(HashMap<String, GeoPoint> data) {
     //triggered when new location data is received
   }
 };
