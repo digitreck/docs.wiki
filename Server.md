@@ -14,7 +14,8 @@ We are created several libraries in almost all popular programming languages to 
 <br>
 But for coding enthusiasts, we have also provided detailed APIs description. 
 
-##Hash Generation
+## Hash Generation
+
 digiTreck APIs use hashing for data verification. Every API call requires **hash** field, which is SHA-512 hash string of the request data.
 
 **Base Url**
@@ -111,7 +112,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
 
 ## Session Management
 
-This section consists of session management apis like creating new session for location sharing and freeing up the device by releasing the session.
+This section consists of session management apis like creating new tracking session for location sharing and freeing up the device by releasing the session.
 
 ### Session Create
 ```http
