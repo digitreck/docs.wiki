@@ -1,6 +1,6 @@
 digiTreck provides several REST apis for locating device, managing tracking sessions and places.
 
-## Hash Generation
+## Checksum Generation
 
 digiTreck APIs use hashing for data verification. Every POST api call requires **hash** field, which is SHA-512 hash string of the request data.
 
