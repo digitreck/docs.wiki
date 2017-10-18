@@ -1,26 +1,16 @@
-digiTreck provides several APIs for device management, locating device and tracking their path.
-
-We are created several libraries in almost all popular programming languages to assists with server APIs.
-
-[**Java**](https://github.com/digitreck/digitreck-java) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**PHP**](https://github.com/digitreck/nautilus-php) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Python**](https://github.com/digitreck/nautilus-py) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[**Node.js**](https://github.com/digitreck/nautilus-NodeJs/tree/master/Nautilus) 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-**ASP.NET** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-**Ruby On Rails**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-**GO**
-
-<br>
-But for coding enthusiasts, we have also provided detailed APIs description. 
+digiTreck provides several REST apis for locating device, managing tracking sessions and places.
 
 ## Hash Generation
 
-digiTreck APIs use hashing for data verification. Every API call requires **hash** field, which is SHA-512 hash string of the request data.
+digiTreck APIs use hashing for data verification. Every POST api call requires **hash** field, which is SHA-512 hash string of the request data.
 
-**Base Url**
+**Production Base Url**
 ```xml
 http://api.digitreck.com
+```
+**Sandbox Base Url**
+```xml
+http://sandbox-api.digitreck.com
 ```
 
 **Basic API Request Headers**
@@ -36,7 +26,6 @@ X-ServerKey : htxpdi29xxhgy8xnf05h
     "id": "btxpmi29xyhpy8xnf05h"
   },
   "checksum": "checksum_for_request_validation",
-  "request": "request_name",
   "timestamp": 1483535332
 }
 ```
@@ -44,7 +33,7 @@ X-ServerKey : htxpdi29xxhgy8xnf05h
 **Generating SHA-512 Hash**
 ```php
 json_string = jsonString(data)
-checksum = sha512(serverKey|timestamp|json_string|privateKey|request_name)
+checksum = sha512(serverKey|timestamp|json_string|privateKey)
 ```
 
 ## Location Management
@@ -62,8 +51,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
   "data": {
       "id": "btxpmi29xyhpy8xnf05h"
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "device_location",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eulm0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
@@ -81,8 +69,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
       "endDate": 1483535332000,
       "startDate": 1483535352000
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "device_path",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch1ukklm0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
@@ -103,8 +90,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
       "lng": 77.34221,
       "range": 100
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "device_path",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3ukklm0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
@@ -128,8 +114,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
           "btxpmi29xyhpy8xnf05h"
       ]
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "session_create",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7eetfbukklm0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
@@ -145,8 +130,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
   "data": {
       "id": "U8xpdi29xxhgy8xnf05h"
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "session_release",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0im0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
@@ -171,8 +155,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
       "lng":77.50123009,
       "range":100
   },
-  "checksum":"1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request":"place_add",
+  "checksum":"1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgpeu7umkge3",
   "timestamp":1483535332
 }
 ```
@@ -188,8 +171,7 @@ X-ServerKey: htxpdi29xxhgy8xnf05h
   "data": {
       "id": "U8xpdi29xxhgy8xnf05h"
   },
-  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7eu3tjl0r0ijpsibgdtfbukklm0rvvg3aklt7kb70peu7umkge3",
-  "request": "place_deactivate",
+  "checksum": "1kup2pbevdf84ljap6h4v5csj1hb75h00pmpbc0fre7ee0ch12q6m7kklm0rvvg3aklt7kb70peu7umkge3",
   "timestamp": 1483535332
 }
 ```
