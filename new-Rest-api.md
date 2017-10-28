@@ -57,7 +57,7 @@ Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 
 {
-    "deviceIds": [
+    "devices": [
         "DEVICE_ID_1",
         "DEVICE_ID_2",
         "DEVICE_ID_3"
