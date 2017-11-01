@@ -23,7 +23,6 @@ This section consists of location management apis like device location, path and
 ```http
 GET /v1/device/location/<DEVICE_ID> HTTP/1.1
 Host: api.digitreck.com
-Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
@@ -31,7 +30,6 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```http
 GET /v1/device/path/<DEVICE_ID>?from=<START_DATE_IN_MILLIS>&to=<END_DATE_IN_MILLIS> HTTP/1.1
 Host: api.digitreck.com
-Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
@@ -40,7 +38,6 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```http
 GET /v1/device/nearby?group=<GROUP_ID>&lat=<LATITUDE>&lng=<LONGITUDE>&count=<RESULT_COUNT> HTTP/1.1
 Host: api.digitreck.com
-Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
@@ -69,7 +66,6 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```http
 DELETE /v1/session/<SESSION_ID> HTTP/1.1
 Host: api.digitreck.com
-Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
@@ -98,6 +94,5 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```http
 DELETE /v1/place/<PLACE_ID> HTTP/1.1
 Host: api.digitreck.com
-Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
