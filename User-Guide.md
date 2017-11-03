@@ -6,14 +6,14 @@ In the digiTreck, a **project** is a collection of access keys, credentials and 
 
 To use digitreck APIs, project information contains API key(public key) and corresponding Private key(salt) which enables in request validation [(info)](https://github.com/digitreck/docs/wiki/Server)
 
-### Access Keys
+### Groups
 
-An Access key is a unique identifier that you generate using the dashboard. An Access Key can be used to identify a group of devices. Using an Access key does not require user action or consent. Access keys do not grant access to any account information, and are not used for authorisation.
+A group is used to identify a group of devices. Using a group does not require user action or consent. Groups do not grant access to any account information, and are not used for authorisation.
 
-An Access key defines the role of the device group in the application and helps in querying information regarding that group of device.
+A group defines the role of the device group in the application and helps in querying information regarding that group of device.
 
 >   **Example**<br>
->   If your application has Consumer and Driver type devices, then you need to create 2 Access keys for both. <br>
+>   If your application has Consumer and Driver type devices, then you need to create 2 groups for both. <br>
 >   Respective device keys will help you identify the type of devices.
 
 ### Device
