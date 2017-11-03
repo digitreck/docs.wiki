@@ -37,11 +37,11 @@ If you don't have a custom Application class, create one and specify the name in
   android:name=".MyApplication">
 ```
 
-You have to generate an [**Access Key**](https://github.com/digitreck/docs/wiki/User-Guide#access-keys) from **digitreck** dashboard, and add a **meta-data** in your AndroidManifest.xml
+You have to generate an [**Group**](https://github.com/digitreck/docs/wiki/User-Guide#groups) from **digitreck** dashboard, and add a **meta-data** in your AndroidManifest.xml
 
 ```xml
 <meta-data 
-  android:name="com.digitreck.sdk.key" 
+  android:name="com.digitreck.group.id" 
   android:value=REPLACE_WITH_YOUR_ACCESS_KEY/>
 ```
 
@@ -66,8 +66,8 @@ OnSetupListener mSetupListener = new OnSetupListener() {
 
   SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
         .callback(mSetupListener)
-        .mode(SdkMode.SANDBOX)
-        .location(LocationMode.FUSED)
+        .mode(SdkMode.PROD) /* PROD or SANDBOX */
+        .location(LocationMode.FUSED) /* FUSED or PASSIVE */
         .build();
   Digitreck.init(sdkConfiguration);
 }
@@ -185,18 +185,4 @@ Digitreck.PlacesApi.subscribe(placesListener);
 * **Cancel Place Events**
 ```java
 Digitreck.PlacesApi.unsubscribe();
-```
-
-* **Adding app local place**
-```java
-Place place = new Place.Builder(PLACE_LABEL)
-              .lat(LATITUDE)
-              .lng(LONGITUDE)
-              .range(RADIUS)
-              .build();
-Digitreck.PlacesApi.add(place);
-```
-* **Remove app local place**
-```java
-Digitreck.PlacesApi.remove(PLACE_ID);
 ```
