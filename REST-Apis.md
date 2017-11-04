@@ -22,7 +22,7 @@ This section consists of location management apis like device location, path and
 ### Device Location
 ```http
 GET /v1/device/location/<DEVICE_ID> HTTP/1.1
-Host: sandbox-api.digitreck.com
+Host: api.digitreck.com
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
