@@ -2,11 +2,11 @@ digitreck provides several REST apis for locating device, managing tracking sess
 
 **Production Base Url**
 ```xml
-http://api.digitreck.com
+https://api.digitreck.com
 ```
 **Sandbox Base Url**
 ```xml
-http://sandbox-api.digitreck.com
+https://sandbox-api.digitreck.com
 ```
 
 **Basic API Request Headers**
@@ -22,7 +22,7 @@ This section consists of location management apis like device location, path and
 ### Device Location
 ```http
 GET /v1/device/location/<DEVICE_ID> HTTP/1.1
-Host: api.digitreck.com
+Host: sandbox-api.digitreck.com
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
