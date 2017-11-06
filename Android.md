@@ -1,8 +1,8 @@
 digitreck Android SDK intends to simplify the usage of digitreck features like location repository, real-time tracking and places with a nice fluid API.
 
-**Minimum Android SDK versions:** 16
+**Supported Android SDK versions:** 16+
 
-**Google Play Services compatible version:** 11.0.2
+**Supported Google Play Services compatible version:** 11.0.2+
 
 ## 1. Add gradle dependency
 
@@ -22,9 +22,10 @@ allprojects {
 }
 ```
 
-* **Add _digitreck-base_ dependency, current version for BETA is _3.0.1_**
+* **Add _digitreck-base_ dependency**
 ```gradle
-compile 'com.digitreck.android:digitreck-base:3.0.1'
+compile 'com.google.android.gms:play-services-location:11.0.2'
+compile 'com.digitreck.android:digitreck-base:3.2.1'
 ```
 
 
