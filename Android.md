@@ -25,7 +25,7 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:digitreck-base:3.2.1'
+compile 'com.digitreck.android:base:1.0.2'
 ```
 
 
