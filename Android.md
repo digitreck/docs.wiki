@@ -25,32 +25,17 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:base:1.0.2'
+compile 'com.digitreck.android:base:1.0.3'
 ```
 
 
 ## 2. Initialize the SDK
 
-If you don't have a custom Application class, create one and specify the name in your AndroidManifest.xml as follows.
-
-```xml
-<application
-  android:name=".MyApplication">
-```
-
-You have to generate an [**Group**](https://github.com/digitreck/docs/wiki/User-Guide#groups) from **digitreck** dashboard, and add a **meta-data** in your AndroidManifest.xml
-
-```xml
-<meta-data 
-  android:name="com.digitreck.group.id" 
-  android:value=REPLACE_WITH_YOUR_ACCESS_KEY/>
-```
-
 Integrate the SDK in Application class
 
 * **Initiate the SDK**
 ```java
-OnSetupListener mSetupListener = new OnSetupListener() {
+OnSetupListener setupListener = new OnSetupListener() {
   @Override
   public void onReady(String device) {
     // triggered on successful setup
@@ -66,9 +51,10 @@ OnSetupListener mSetupListener = new OnSetupListener() {
   super.onCreate();
 
   SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
-        .callback(mSetupListener)
-        .mode(SdkMode.PROD) /* PROD or SANDBOX */
-        .location(LocationMode.FUSED) /* FUSED or PASSIVE */
+        .group(YOUR_GROUP_ID)
+        .callback(setupListener)
+        .environment(Environment.PROD) /* PROD or SANDBOX */
+        .mode(LocationMode.FUSED) /* FUSED or PASSIVE */
         .build();
   Digitreck.init(sdkConfiguration);
 }
