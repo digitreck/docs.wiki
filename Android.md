@@ -75,14 +75,14 @@ Congratulations! You have successfully performed the basic **digitreck** integra
 
 * **Starting Location updates**
 ```java
-Digitreck.LocationApi.start(new GPSStateListener() {
+Digitreck.LocationApi.start(new OnLocationServiceEventListener() {
   @Override
   public void onPermissionRequired(String[] permissions) {
     // triggered when application requires location permission
   }
 
   @Override
-  public void onGPSConnectionRequired() {
+  public void onLocationServiceRequired() {
     // triggered when application requests to enable GPS
   }
 
@@ -107,7 +107,7 @@ Digitreck.LocationApi.onPermissionGranted();
 
 Notify library when GPS is enabled
 ```java
-Digitreck.LocationApi.onGPSEnabled();
+Digitreck.LocationApi.onLocationServiceEnabled();
 ```
 
 ### Requesting Location Updates
