@@ -16,7 +16,7 @@ allprojects {
   repositories {
     jcenter()
     maven {
-      url 'http://maven.digitreck.com/public'
+      url 'https://maven.digitreck.com/public'
     }
   }
 }
