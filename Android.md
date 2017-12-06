@@ -25,7 +25,7 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:base:1.0.6'
+compile 'com.digitreck.android:base:1.1.0'
 ```
 
 
@@ -63,29 +63,21 @@ Digitreck.terminate();
 ```
 
 
+## 3. Starting location service
 
-## 3. Next Steps
-
-Congratulations! You have successfully performed the basic **digitreck** integration and are ready to perform tasks like uploading location and tracking other devices.
-
-### Managing location service
+To start location service, extend **DigitreckActivity.java** in your activity and call the following method. 
 
 * **Starting Location updates**
 ```java
-Digitreck.LocationApi.start(new OnLocationServiceEventListener() {
-  @Override
-  public void onPermissionRequired(String[] permissions) {
-    // triggered when application requires location permission
-  }
-
-  @Override
-  public void onLocationServiceRequired() {
-    // triggered when application requests to enable GPS
-  }
-
+Digitreck.LocationApi.start(this, new OnLocationServiceEventListener() {
   @Override
   public void onStarted() {
     // triggered when location service has started successfully
+  }
+
+  @Override
+  public void onCancelled(int reason) {
+    // triggered when location service is cancelled, with reason for cancel
   }
 });
 ```
@@ -95,17 +87,9 @@ Digitreck.LocationApi.start(new OnLocationServiceEventListener() {
 Digitreck.LocationApi.stop();
 ```
 
-* **Other utilities**
+## 4. Next Steps
 
-Notify library when permission is granted
-```java
-Digitreck.LocationApi.onPermissionGranted();
-```
-
-Notify library when GPS is enabled
-```java
-Digitreck.LocationApi.onLocationServiceEnabled();
-```
+Congratulations! You have successfully performed the basic **digitreck** integration and the started the location service. Now you are ready to perform tasks like listening location updates, realtime tracking of other devices and listening to places.
 
 ### Requesting Location Updates
 ```java
