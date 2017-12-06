@@ -25,7 +25,7 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:base:1.0.4'
+compile 'com.digitreck.android:base:1.0.6'
 ```
 
 
@@ -112,9 +112,9 @@ Digitreck.LocationApi.onLocationServiceEnabled();
 
 ### Requesting Location Updates
 ```java
-private LocationUpdateListener locationListener = new LocationUpdateListener() {
+private OnLocationChangeListener locationListener = new OnLocationChangeListener() {
   @Override
-  public void onLocationChanged(Location location) {
+  public void onLocationChanged(@Nonnull Location location) {
     //triggered when location change is detected
   }
 };
@@ -132,33 +132,33 @@ Digitreck.LocationApi.unsubscribe(locationListener);
 
 ### Real-time tracking
 ```java
-TrackListener trackListener = new TrackListener() {
+OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener() {
   @Override
-  public void onTrack(HashMap<String, GeoPoint> data) {
+  public void onUpdate(@Nonnull HashMap<String, Location> data) {
     //triggered when new location data is received
   }
 };
 ```
 * **Requesting for tracking**
 ```java
-Digitreck.TrackApi.subscribe(trackListener, TRACKING_ID);
+Digitreck.TrackApi.subscribe(realtimeListener, TRACKING_ID);
 ```
 
 * **Cancel tracking**
 ```java
-Digitreck.TrackApi.unsubscribe(trackListener);
+Digitreck.TrackApi.unsubscribe(realtimeListener);
 ```
 
 ### Places
 ```java
-PlacesListener placesListener = new PlacesListener() {
+OnPlaceUpdateListener placesListener = new OnPlaceUpdateListener() {
   @Override
-  public void onEnter(Place place) {
+  public void onEnter(@Nonnull Place place) {
     //when device reaches near some place.
   }
 
   @Override
-  public void onExit(Place place) {
+  public void onExit(@Nonnull Place place) {
     //when device moves away from already reached place.
   }
 };
@@ -171,5 +171,5 @@ Digitreck.PlacesApi.subscribe(placesListener);
 
 * **Cancel Place Events**
 ```java
-Digitreck.PlacesApi.unsubscribe();
+Digitreck.PlacesApi.unsubscribe(placesListener);
 ```
