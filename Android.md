@@ -51,8 +51,8 @@ OnSetupListener setupListener = new OnSetupListener() {
 SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
       .group(YOUR_GROUP_ID)
       .callback(setupListener)
-      .environment(Environment.PROD) /* PROD or SANDBOX */
-      .mode(LocationMode.FUSED) /* FUSED or PASSIVE */
+      .environment(Environment.PROD) /* PROD or SANDBOX, default: SANDBOX */
+      .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED*/
       .build();
 Digitreck.init(sdkConfiguration);
 ```
