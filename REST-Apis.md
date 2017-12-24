@@ -36,7 +36,7 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
 
-## Session Management
+## Realtime tracking sessions
 
 This section consists of session management apis like creating new tracking session for location sharing and freeing up the device by releasing the session.
 
