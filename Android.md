@@ -25,19 +25,17 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:base:1.1.0'
+compile 'com.digitreck.android:base:1.2.0'
 ```
 
 
 ## 2. Initialize the SDK
 
-Integrate the SDK in Application class
-
 * **Initiate the SDK**
 ```java
 OnSetupListener setupListener = new OnSetupListener() {
   @Override
-  public void onReady(String device) {
+  public void onReady(String entity) {
     // triggered on successful setup
   }
 
@@ -48,13 +46,13 @@ OnSetupListener setupListener = new OnSetupListener() {
 };
 ```
 ```java
-SdkConfiguration sdkConfiguration = new SdkConfiguration.Builder(this)
+Configuration config = new Configuration.Builder(this)
       .group(YOUR_GROUP_ID)
-      .callback(setupListener)
+      .entity(UNIQUE_ENTITY_IDENTIFIER)
       .environment(Environment.PROD) /* PROD or SANDBOX, default: SANDBOX */
       .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED*/
       .build();
-Digitreck.init(sdkConfiguration);
+Digitreck.init(config, setupListener);
 ```
 
 * **Terminate the SDK**
