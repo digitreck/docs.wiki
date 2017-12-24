@@ -9,12 +9,6 @@ https://api.digitreck.com
 https://sandbox-api.digitreck.com
 ```
 
-**Basic API Request Headers**
-```http
-Content-Type: application/json
-Authorization: <YOUR_PROJECT_SECRET_KEY>
-```
-
 ## Location Management
 
 This section consists of location management apis like device location, path and fetching nearby devices.
