@@ -25,7 +25,7 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 compile 'com.google.android.gms:play-services-location:11.0.2'
-compile 'com.digitreck.android:base:1.2.0'
+compile 'com.digitreck.android:base:1.3'
 ```
 
 
@@ -63,11 +63,11 @@ Digitreck.terminate();
 
 ## 3. Starting location service
 
-To start location service, extend **DigitreckActivity.java** in your activity and call the following method. 
+To start syncing device location to repository, extend **DigitreckActivity.java** in your activity and call the following method. 
 
-* **Starting Location updates**
+* **Sync device location to repository**
 ```java
-Digitreck.LocationApi.start(this, new OnLocationServiceEventListener() {
+Digitreck.startSync(this, new OnLocationServiceStateListener() {
   @Override
   public void onStarted() {
     // triggered when location service has started successfully
@@ -76,13 +76,16 @@ Digitreck.LocationApi.start(this, new OnLocationServiceEventListener() {
   @Override
   public void onCancelled(int reason) {
     // triggered when location service is cancelled, with reason for cancel
+    // reason = 1 : location permission denied
+    // reason = 2 : location service denied
+
   }
 });
 ```
 
 * **Stoping Location updates**
 ```java
-Digitreck.LocationApi.stop();
+Digitreck.stopSync();
 ```
 
 ## 4. Next Steps
@@ -111,7 +114,7 @@ Digitreck.LocationApi.unsubscribe(locationListener);
 
 ### Real-time tracking
 ```java
-OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener() {
+OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener(REALTIME_SESSION_ID) {
   @Override
   public void onUpdate(@Nonnull HashMap<String, Location> data) {
     //triggered when new location data is received
@@ -120,12 +123,12 @@ OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener() {
 ```
 * **Requesting for tracking**
 ```java
-Digitreck.TrackApi.subscribe(realtimeListener, TRACKING_ID);
+Digitreck.RealtimeSessionsApi.subscribe(realtimeListener);
 ```
 
 * **Cancel tracking**
 ```java
-Digitreck.TrackApi.unsubscribe(realtimeListener);
+Digitreck.RealtimeSessionsApi.unsubscribe(realtimeListener);
 ```
 
 ### Places
