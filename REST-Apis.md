@@ -35,34 +35,6 @@ Host: api.digitreck.com
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
 
-
-## Realtime tracking sessions
-
-This section consists of session management apis like creating new tracking session for location sharing and freeing up the device by releasing the session.
-
-### Session Create
-```http
-POST /v1/session HTTP/1.1
-Host: api.digitreck.com
-Content-Type: application/json
-Authorization: <YOUR_PROJECT_SECRET_KEY>
-
-{
-    "devices": [
-        "DEVICE_ID_1",
-        "DEVICE_ID_2",
-        "DEVICE_ID_3"
-    ]
-}
-```
-
-### Session Release
-```http
-DELETE /v1/session/<SESSION_ID> HTTP/1.1
-Host: api.digitreck.com
-Authorization: <YOUR_PROJECT_SECRET_KEY>
-```
-
 ## Places Management
 
 This section consists of places management apis like adding and deactivating places.
