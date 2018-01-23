@@ -25,7 +25,7 @@ allprojects {
 * **Add _digitreck-base_ dependency**
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck.android:base:1.3'
+implementation 'com.digitreck.android:base:1.3.3'
 ```
 
 
@@ -114,7 +114,11 @@ Digitreck.LocationApi.unsubscribe(locationListener);
 
 ### Real-time tracking
 ```java
-OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener(REALTIME_SESSION_ID) {
+List<String> devicesList = new ArrayList<>();
+devicesList.add(DEVICE_ID_1);
+devicesList.add(DEVICE_ID_2);
+...
+OnRealtimeEventListener realtimeListener = new OnRealtimeEventListener(devicesList) {
   @Override
   public void onUpdate(@Nonnull HashMap<String, Location> data) {
     //triggered when new location data is received
