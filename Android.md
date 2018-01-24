@@ -1,8 +1,8 @@
-digitreck Android SDK intends to simplify the usage of digitreck features like location repository, real-time tracking and places with a nice fluid API.
+digitreck Android SDK intends to simplify the usage of digitreck features like location sync, real-time tracking and places with a nice fluid API.
 
-**Supported Android SDK versions:** 16+
+Minimum supported Android SDK versions: **16**
 
-**Supported Google Play Services compatible version:** 11.0.2+
+Minimum supported Google Play Services compatible version: **11.0.2**
 
 ## 1. Add gradle dependency
 
