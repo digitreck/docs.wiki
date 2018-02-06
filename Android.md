@@ -1,6 +1,6 @@
 digitreck Android SDK intends to simplify the usage of digitreck features like location sync, real-time tracking and places with a nice fluid API.
 
-Minimum supported Android SDK versions: **16**
+Minimum supported Android SDK versions: **14**
 
 Minimum supported Google Play Services compatible version: **11.0.2**
 
@@ -10,22 +10,15 @@ The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
 * **Add _digitreck_ maven repository to repositories in project's build.gradle**
 ```gradle
-apply plugin: 'com.android.application'
-
-allprojects {
-  repositories {
-    jcenter()
-    maven {
-      url 'https://maven.digitreck.com/public'
-    }
-  }
+repositories {
+    maven { url 'https://maven.digitreck.com/public' }
 }
 ```
 
 * **Add _digitreck-base_ dependency**
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck.android:base:1.3.3'
+implementation 'com.digitreck.android:base:1.4'
 ```
 
 
@@ -33,26 +26,16 @@ implementation 'com.digitreck.android:base:1.3.3'
 
 * **Initiate the SDK**
 ```java
-OnSetupListener setupListener = new OnSetupListener() {
-  @Override
-  public void onReady(String entity) {
-    // triggered on successful setup
-  }
-
-  @Override
-  public void onFailed(String error) {
-    // triggered on setup failed
-  }
-};
-```
-```java
+// Set up digitreck configuration
 Configuration config = new Configuration.Builder(this)
       .group(YOUR_GROUP_ID)
       .entity(UNIQUE_ENTITY_IDENTIFIER)
-      .environment(Environment.PROD) /* PROD or SANDBOX, default: SANDBOX */
+      .production(false) /* true: production, false: sandbox */
       .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED*/
       .build();
-Digitreck.init(config, setupListener);
+
+// Initialize digitreck with the above configuration
+Digitreck.init(config);
 ```
 
 * **Terminate the SDK**
@@ -67,20 +50,23 @@ To start syncing device location to repository, extend **DigitreckActivity.java*
 
 * **Sync device location to repository**
 ```java
-Digitreck.startSync(this, new OnLocationServiceStateListener() {
-  @Override
-  public void onStarted() {
-    // triggered when location service has started successfully
-  }
-
+Digitreck.startSync(this, new OnLocationServiceCancelListener() {
   @Override
   public void onCancelled(int reason) {
-    // triggered when location service is cancelled, with reason for cancel
-    // reason = 1 : location permission denied
-    // reason = 2 : location service denied
-
+    // when location service is cancelled alongwith the reason for cancel
+    // 1 : location permission denied
+    // 2 : location service denied
   }
 });
+.
+.
+.
+//if you need to call onActivityResult(), don't forget the call super.onActivityResult()
+//otherwise ignore this part
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+}
 ```
 
 * **Stoping Location updates**
