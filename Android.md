@@ -18,7 +18,7 @@ repositories {
 * **Add _digitreck-base_ dependency**
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck.android:base:1.4'
+implementation 'com.digitreck.android:base:1.4.1'
 ```
 
 
