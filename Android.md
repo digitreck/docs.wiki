@@ -8,17 +8,9 @@ Minimum supported Google Play Services compatible version: **11.0.2**
 
 The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
-* **Add digitreck's maven repository to repositories in your build.gradle**
-```gradle
-repositories {
-    maven { url 'https://maven.digitreck.com/public' }
-}
-```
-
-* **Add digitreck dependencies**
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck.android:base:1.0'
+implementation 'com.digitreck:android:1.0'
 ```
 
 
