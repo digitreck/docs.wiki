@@ -10,20 +10,28 @@ The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck:android:1.0'
+implementation 'com.digitreck:android:1.1'
 ```
 
 
 ## 2. Initialize the SDK
 
 * **Initiate the SDK**
+
+Add digitreck meta-data to your AndroidManifest.xml.
+```xml
+<meta-data
+    android:name="com.digitreck.ApiKey"
+    android:value=PROJECT_API_KEY/>
+```
+
+Initiate the sdk.
 ```java
 /* Set up digitreck configuration */
 Configuration config = new Configuration.Builder(this)
-      .group(YOUR_GROUP_ID)
-      .entity(UNIQUE_ENTITY_IDENTIFIER)
-      .production(false) /* true: production, false: sandbox */
-      .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED*/
+      .device(generateUUID("prateek.test@gmail.com"))
+      .tag(PROJECT_TAG) /* optional */
+      .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED */
       .build();
 
 /* Initialize digitreck with the above configuration */
