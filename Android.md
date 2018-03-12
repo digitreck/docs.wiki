@@ -29,7 +29,7 @@ Initiate the sdk.
 ```java
 /* Set up digitreck configuration */
 Configuration config = new Configuration.Builder(this)
-      .device(generateUUID("prateek.test@gmail.com"))
+      .device(UNIQUE_DEVICE_IDENTIFIER) /* mandatory */
       .tag(PROJECT_TAG) /* optional */
       .mode(LocationMode.FUSED) /* FUSED or PASSIVE, default: FUSED */
       .build();
