@@ -1,12 +1,8 @@
 digitreck provides several REST apis for locating device, managing tracking sessions and places.
 
-**Production Base Url**
+**Base Url**
 ```xml
 https://api.digitreck.com
-```
-**Sandbox Base Url**
-```xml
-https://sandbox-api.digitreck.com
 ```
 
 ## Location Management
@@ -50,8 +46,8 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 {
     "group":"<GROUP_ID>",
     "label":"<UNIQUE_PLACE_LABEL>",
-    "lat":12.9145009,
-    "lng":77.50123009,
+    "lat":12.345,
+    "lng":98.765,
     "range":100
 }
 ```
