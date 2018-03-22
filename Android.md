@@ -10,7 +10,7 @@ The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
 ```gradle
 implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck:android:1.1'
+implementation 'com.digitreck:android:1.2'
 ```
 
 
