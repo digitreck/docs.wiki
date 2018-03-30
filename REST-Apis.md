@@ -26,7 +26,7 @@ Authorization: <YOUR_PROJECT_SECRET_KEY>
 
 ### Nearby Devices
 ```http
-GET /v1/device/nearby?group=<GROUP_ID>&lat=<LATITUDE>&lng=<LONGITUDE>&count=<RESULT_COUNT> HTTP/1.1
+GET /v1/device/nearby?tag=<OPTIONAL_TAG>&lat=<LATITUDE>&lng=<LONGITUDE>&count=<OPTIONAL_RESULT_COUNT> HTTP/1.1
 Host: api.digitreck.com
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 ```
@@ -44,7 +44,7 @@ Content-Type: application/json
 Authorization: <YOUR_PROJECT_SECRET_KEY>
 
 {
-    "group":"<GROUP_ID>",
+    "tag":"<OPTIONAL_TAG>",
     "label":"<UNIQUE_PLACE_LABEL>",
     "lat":12.345,
     "lng":98.765,
