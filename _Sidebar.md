@@ -1,4 +1,4 @@
-* [Home](https://github.com/digitreck/docs)
+* [Overview](https://github.com/digitreck/docs/wiki/digitreck-Documentation)
 * [User Guide](https://github.com/digitreck/docs/wiki/User-Guide)
 * [Getting Started](https://github.com/digitreck/developer-resources/wiki/Getting-Started)
   * [Android](https://github.com/digitreck/developer-resources/wiki/Android)
