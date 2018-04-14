@@ -1,16 +1,13 @@
 digitreck Android SDK intends to simplify the usage of digitreck features like location sync, real-time tracking and places with a nice fluid API.
 
-Minimum supported Android SDK version: **14**
-
-Minimum supported Google Play Services compatible version: **11.0.2**
-
 ## 1. Add gradle dependency
 
 The fastest and easiest way to use **digitreck** in your project is with Gradle.
 
 ```gradle
-implementation 'com.google.android.gms:play-services-location:11.0.2'
-implementation 'com.digitreck:android:1.2.1'
+implementation 'com.google.android.gms:play-services-location:12.0.1'
+implementation 'com.google.firebase:firebase-messaging:12.0.1'
+implementation 'com.digitreck:android:1.3'
 ```
 
 
@@ -94,25 +91,6 @@ Digitreck.LocationApi.subscribe(new OnLocationChangeListener() {
 Digitreck.LocationApi.unsubscribe();
 ```
 
-### Real-time tracking
-```java
-/* get devices to be tracked */
-List<String> devicesList = new ArrayList<>();
-devicesList.add(DEVICE_ID_1);
-devicesList.add(DEVICE_ID_2);
-
-/* subscribe to realtime location updates */
-Digitreck.RealtimeSessionsApi.subscribe(new OnRealtimeEventListener(devices) {
-    @Override
-    public void onUpdate(@NonNull HashMap<String, Location> data) {
-
-    }
-});
-
-/* unsubscribe realtime location updates */
-Digitreck.RealtimeSessionsApi.unsubscribe();
-```
-
 ### Places
 ```java
 /* subscribe to places updates */
@@ -130,4 +108,65 @@ Digitreck.PlacesApi.subscribe(new OnPlaceUpdateListener() {
 
 /* unsubscribe places updates */
 Digitreck.PlacesApi.unsubscribe();
+```
+
+### Real-time tracking
+digitreck uses **Firebase Cloud Messaging(FCM)** for tracking devices in realtime.
+
+1. Go to [FCM Console](https://console.firebase.google.com/project/), select your project.
+
+2. Visit Settings > Cloud Messaging to get your FCM server key. 
+
+3. Copy the key and paste it in our project settings in [digitreck console](https://console.digitreck.com).
+
+4. Copy **google-services.json** to your android project.
+
+5. Register your service in AndroidManifest.mk
+```xml
+<service
+    android:name=".MyFirebaseMessagingService">
+        <intent-filter>
+            <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+        </intent-filter>
+</service>
+```
+
+6. Extend **DigitreckPushService.java** and ignore digitreck related push.
+```java
+public class MyFirebaseMessagingService extends DigitreckPushService {
+
+    @Override
+    public void onMessageReceived(RemoteMessage remoteMessage) {
+        super.onMessageReceived(remoteMessage);
+        if (isPushConsumedbyDigitreck()) {
+            /*
+             * ignore all digitreck push messages
+             */
+            return;
+        }
+        /*
+         * handle your push here
+         */
+
+    }
+}
+```
+
+7. Start listening to realtime location updates
+```java
+/* get devices to be tracked */
+List<String> devicesList = new ArrayList<>();
+devicesList.add(DEVICE_ID_1);
+devicesList.add(DEVICE_ID_2);
+
+/* subscribe to realtime location updates */
+Digitreck.RealtimeSessionsApi.subscribe(new OnRealtimeEventListener(devices) {
+    @Override
+    public void onUpdate(@NonNull HashMap<String, Location> data) {
+
+    }
+});
+
+/* unsubscribe realtime location updates */
+Digitreck.RealtimeSessionsApi.unsubscribe();
 ```
