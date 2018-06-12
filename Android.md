@@ -7,7 +7,7 @@ The fastest and easiest way to use **digitreck** in your project is with Gradle.
 ```gradle
 implementation 'com.google.android.gms:play-services-location:12.0.1'
 implementation 'com.google.firebase:firebase-messaging:12.0.1'
-implementation 'com.digitreck:android:1.3'
+implementation 'com.digitreck:android:1.3.1'
 ```
 
 
@@ -91,23 +91,29 @@ Digitreck.LocationApi.subscribe(new OnLocationChangeListener() {
 Digitreck.LocationApi.unsubscribe();
 ```
 
-### Places
+### Geofence Management
 ```java
-/* subscribe to places updates */
-Digitreck.PlacesApi.subscribe(new OnPlaceUpdateListener() {
+/* create geofence instance */
+Geofence geofence = new Geofence.Builder(GEOFENCE_ID)
+                .circularRegion(GEOFENCE_CENTER_LAT, GEOFENCE_CENTER_LNG, GEOFENCE_RADIUS_IN_METERS)
+                .build();
+Digitreck.GeofenceApi.add(geofence);
+
+/* subscribe to geofence updates */
+Digitreck.GeofenceApi.subscribe(new OnGeofenceUpdateListener() {
     @Override
-    public void onEnter(@NonNull Place place) {
+    public void onEnter(@NonNull Geofence geofence) {
 
     }
 
     @Override
-    public void onExit(@NonNull Place place) {
+    public void onExit(@NonNull Geofence geofence) {
 
     }
 });
 
 /* unsubscribe places updates */
-Digitreck.PlacesApi.unsubscribe();
+Digitreck.GeofenceApi.unsubscribe();
 ```
 
 ### Real-time tracking
@@ -133,12 +139,12 @@ digitreck uses **Firebase Cloud Messaging(FCM)** for tracking devices in realtim
 
 6. Extend **DigitreckPushService.java** and ignore digitreck related push.
 ```java
-public class MyFirebaseMessagingService extends DigitreckPushService {
+public class MyFirebaseMessagingService extends RealtimeService {
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
-        if (isPushConsumedbyDigitreck()) {
+        if (isMessageConsumedbyDigitreck()) {
             /*
              * ignore all digitreck push messages
              */
@@ -158,9 +164,10 @@ public class MyFirebaseMessagingService extends DigitreckPushService {
 List<String> devicesList = new ArrayList<>();
 devicesList.add(DEVICE_ID_1);
 devicesList.add(DEVICE_ID_2);
+Digitreck.RealtimeTrackingApi.set(devices);
 
 /* subscribe to realtime location updates */
-Digitreck.RealtimeSessionsApi.subscribe(new OnRealtimeEventListener(devices) {
+Digitreck.RealtimeSessionsApi.subscribe(new OnRealtimeEventListener() {
     @Override
     public void onUpdate(@NonNull HashMap<String, Location> data) {
 
