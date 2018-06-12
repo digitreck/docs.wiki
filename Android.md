@@ -1,4 +1,4 @@
-digitreck Android SDK intends to simplify the usage of digitreck features like location sync, real-time tracking and places with a nice fluid API.
+digitreck Android SDK intends to simplify the usage of digitreck features like location sync, realtime tracking and geofencing with a nice fluid API.
 
 ## 1. Add gradle dependency
 
